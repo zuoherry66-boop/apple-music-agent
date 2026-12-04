@@ -1,0 +1,19 @@
+# Smithery configuration — https://smithery.ai/docs/config#smitheryyaml
+# This repo is a monorepo: the root `npm run build` builds all packages,
+# including packages/mcp-server, whose output this startCommand launches.
+# No secrets are required: Apple Music credentials come from the user's own
+# local music.apple.com session (~/.config/apple-music-agent/auth.json),
+# captured by the bundled Chrome extension. Never put tokens in this file.
+runtime: "node"
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+    # No required properties: auth is local-only (see above).
+  commandFunction: |
+    (config) => ({
+      command: 'node',
+      args: ['packages/mcp-server/dist/index.js'],
+      env: {}
+    })
