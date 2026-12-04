@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple Music 助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-icon" src="icons/icon-48.png" alt="" width="24" height="24" />
+          <span id="app-title" class="brand-name">Apple Music 助手</span>
+        </div>
+        <button id="btn-lang" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+      </header>
+
+      <section class="hero" id="hero-box" data-state="waiting">
+        <div class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <h1 id="hero-title" class="hero-title">正在检查连接状态…</h1>
+        </div>
+        <p id="hero-desc" class="hero-desc"></p>
+
+        <div class="hero-actions">
+          <button id="btn-primary" class="btn-primary" type="button">打开 Apple Music</button>
+          <button id="btn-secondary" class="btn-ghost" type="button">检查连接</button>
+        </div>
+      </section>
+
+      <section class="rows" aria-label="Status and preferences">
+        <div class="row">
+          <span id="lbl-region" class="row-label">账号地区</span>
+          <span id="val-region" class="row-value">—</span>
+        </div>
+        <div class="row">
+          <span id="lbl-ai" class="row-label">本地 AI 助手</span>
+          <span id="val-ai" class="row-value status-inline">
+            <span id="ai-dot" class="mini-dot"></span>
+            <span id="ai-text">检测中…</span>
+          </span>
+        </div>
+        <div class="row">
+          <span id="lbl-synced" class="row-label">最近同步</span>
+          <span id="val-synced" class="row-value">—</span>
+        </div>
+        <label class="row row-toggle">
+          <span class="row-label-group">
+            <span id="lbl-autosync" class="row-label">访问网页时自动保持同步</span>
+            <span id="lbl-autosync-sub" class="row-sub">打开 Apple Music 网页版会自动续期</span>
+          </span>
+          <span class="switch">
+            <input id="chk-auto-sync" type="checkbox" checked />
+            <span class="slider" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <details class="advanced">
+        <summary id="lbl-advanced" class="advanced-summary">高级选项与手动导出</summary>
+        <div class="advanced-body">
+          <div class="token-meta">
+            <div class="token-line">
+              <span>Bearer Token</span>
+              <code id="bearer-preview">未获取</code>
+            </div>
+            <div class="token-line">
+              <span>User Token</span>
+              <code id="user-preview">未获取</code>
+            </div>
+          </div>
+
+          <div class="export-actions">
+            <button id="btn-open-am" class="btn-subtle" type="button">打开网页版</button>
+            <button id="btn-copy-env" class="btn-subtle" type="button">复制 .env</button>
+            <button id="btn-copy-json" class="btn-subtle" type="button">复制 JSON</button>
+            <button id="btn-download-json" class="btn-subtle" type="button">下载配置文件</button>
+          </div>
+
+          <div class="advanced-footer">
+            <button id="btn-clear" class="btn-danger-link" type="button">清除本机缓存凭证</button>
+          </div>
+        </div>
+      </details>
+
+      <footer class="privacy-note">
+        <span id="lbl-privacy">仅在你的电脑本地运行，绝不上传账号信息</span>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

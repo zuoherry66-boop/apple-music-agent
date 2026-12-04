@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Origin",
+          "operation": "set",
+          "value": "https://music.apple.com"
+        },
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://music.apple.com/"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||amp-api.music.apple.com/",
+      "excludedInitiatorDomains": ["music.apple.com"],
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  }
+]

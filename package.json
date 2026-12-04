@@ -1,0 +1,35 @@
+{
+  "name": "apple-music-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-developer-account open-source Apple Music AI assistant (MCP Server + Agent Skill + Manifest V3 Chrome Extension)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @apple-music-agent/core && npm run build -w @apple-music-agent/mcp-server && npm run build -w @apple-music-agent/chrome-extension",
+    "typecheck": "npm run typecheck -w @apple-music-agent/core && npm run typecheck -w @apple-music-agent/mcp-server && npm run typecheck -w @apple-music-agent/chrome-extension",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint packages/*/src packages/*/test",
+    "format": "prettier --write \"packages/**/*.{ts,html,css,json}\" \"skills/**/*.md\" \"docs/**/*.md\" README.md",
+    "format:check": "prettier --check \"packages/**/*.{ts,html,css,json}\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/chrome": "^0.0.314",
+    "@types/node": "^22.13.10",
+    "esbuild": "^0.25.1",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^3.0.9"
+  }
+}
