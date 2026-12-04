@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2026-01-08/server.schema.json",
+  "description": "Zero-developer-account Apple Music MCP server: playlists, library, migration, safe deletes.",
+  "name": "io.github.zuoherry66-boop/apple-music-agent",
+  "packages": [
+    {
+      "identifier": "@apple-music-agent/mcp-server",
+      "registryType": "npm",
+      "transport": { "type": "stdio" },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zuoherry66-boop/apple-music-agent.git"
+  },
+  "title": "Apple Music Agent",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/zuoherry66-boop/apple-music-agent"
+}
